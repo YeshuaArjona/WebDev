@@ -17,42 +17,30 @@
             @error('name')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
-        </div>
 
-        <div class="col-md-5">
             <label for="email" class="form-label">Email</label>
             <input type="email" class="form-control @error('email') is-invalid @enderror"
                    id="email" name="email" value="{{ old('email') }}">
             @error('email')
                 <div class="invalid-feedback">{{ $message }}</div>
             @enderror
+            
+            <label for="exampleStatus">Status</label>
+            <select class="form-select mb-3" name="status" aria-label="Default select example">
+                <option selected></option>
+                    @foreach($statuses as $status)
+                        <option value="{{ $status->id }}">{{$status->display_name }}</option>
+                    @endforeach
+            </select>
+
+            <div class="col-md-4">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-dark">Save Changes</button>
+                    <a class="btn" href="{{ url('/users') }}">Cancel</a>
+                </div>
+            </div>
         </div>
 
-        <div class="col-md-2">
-            <button type="submit" class="btn btn-dark w-100">Save user</button>
-        </div>
+        
     </form>
-
-    <table class="table align-middle">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Blogs</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
-                <tr>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
-                    <td>
-                        <span class="badge text-bg-primary-subtle text-primary-emphasis">
-                            {{ $user->blogs_count }} {{ Str::plural('post', $user->blogs_count) }}
-                        </span>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
 @endsection

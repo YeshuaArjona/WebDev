@@ -13,4 +13,8 @@ class User extends Model
     {
         return $this->hasMany(Blog::class);
     }
+
+    public function status(){
+        return $this->belongsto(Status::class)->withDefault();
+    }
 }

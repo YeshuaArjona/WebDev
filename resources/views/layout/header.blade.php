@@ -20,7 +20,7 @@
     <header>
         <span class="brand">MyBlog</span>
         <nav>
-            <a href="{{ route('user.users') }}" class="{{ request()->routeIs('user.users') ? 'active' : '' }}">Users</a>
+            <a href="{{ route('user.list') }}" class="{{ request()->routeIs('user.list') ? 'active' : '' }}">Users</a>
             <a href="{{ route('user.blog') }}" class="{{ request()->routeIs('user.blog') ? 'active' : '' }}">Blogs</a>
             <a href="{{ route('user.newblog') }}" class="{{ request()->routeIs('user.newblog') ? 'active' : '' }}">New blog</a>
         </nav>
