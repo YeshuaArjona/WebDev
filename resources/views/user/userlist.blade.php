@@ -4,9 +4,10 @@
 <div class="container py-3">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="mb-0">Users</h1>
-        <a class="btn btn-dark" href="{{ route('user.users') }}" role="button">Add User</a>
+        <a class="btn btn-dark" href="{{ url('/users/create') }}" role="button">Add User</a>
     </div>
 
+     <x-bannerupdate />
     <form class="d-flex gap-2 mb-3" role="search" method="get" action="{{ url('/users') }}">
         <input class="form-control" type="search" name="search"
             value="{{ request('search') }}" placeholder="Search" aria-label="Search">
@@ -35,29 +36,28 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($users as $user)
-                @php
-                    $status = $user->status->display_name;
-                    $color = $status === 'Inactive' ? 'danger' : 'success';
-                @endphp
+            @forelse($users as $user)
                 <tr>
                     <td>{{ $user->name }}</td>
                     <td>{{ $user->email }}</td>
+                    <td><x-statuscolor :status="$user->status->display_name" /></td>
                     <td>
-                        @if($status)
-                            <span class="badge rounded-pill bg-{{ $color }}-subtle text-{{ $color }}-emphasis border border-{{ $color }}-subtle px-3 py-2 fw-medium">
-                                {{ $status }}
-                            </span>
-                        @endif
-                    </td>
-                    <td>
-                        <span class="badge text-bg-primary-subtle text-primary-emphasis">
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">
                             {{ $user->blogs_count }} {{ Str::plural('post', $user->blogs_count) }}
                         </span>
                     </td>
-                    <td><button type="button" href="{{ route('user.users') }}" class="btn btn-outline-primary">Edit</button> <button type="button" class="btn btn-outline-danger">Delete</button></td> 
+                    <!-- VON ANDITO YUNG DELETE BUTTTON -->
+                     <!-- VON ANDITO YUNG DELETE BUTTTON -->
+                      <!-- VON ANDITO YUNG DELETE BUTTTON -->
+                       <!-- pabura pag ok na-->
+                    <td><a href="{{ url('/users/' . $user->id . '/edit') }}" class="btn btn-outline-primary">Edit</a> 
+                    <button type="button" class="btn btn-outline-danger">Delete</button></td> 
                 </tr>
-            @endforeach
+            @empty
+                 <tr>
+                    <td colspan="5" class="text-center text-muted py-4">No Users Found</td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 
