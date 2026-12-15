@@ -20,7 +20,8 @@
     <header>
         <span class="brand">MyBlog</span>
         <nav>
-            <a href="{{ route('user.users') }}" class="{{ request()->routeIs('user.users') ? 'active' : '' }}">Users</a>
+            <a href="{{ route('trash.index') }}" class="{{ request()->routeIs('trash.*') ? 'active' : '' }}">Trash</a>
+            <a href="{{ route('user.list') }}" class="{{ request()->routeIs('user.list') ? 'active' : '' }}">Users</a>
             <a href="{{ route('user.blog') }}" class="{{ request()->routeIs('user.blog') ? 'active' : '' }}">Blogs</a>
             <a href="{{ route('user.newblog') }}" class="{{ request()->routeIs('user.newblog') ? 'active' : '' }}">New blog</a>
         </nav>
@@ -29,6 +30,8 @@
     <main>
         @yield('content')
     </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> <x-delete-confirm />
 
 </body>
 </html>
