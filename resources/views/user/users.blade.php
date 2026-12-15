@@ -4,10 +4,7 @@
 @php $editing = isset($user); @endphp
 
 <div class="container py-3">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="mb-0">{{ $editing ? 'Edit User' : 'Add User' }}</h1>
-        <a href="{{ url('/users') }}" class="btn btn-dark">Return</a>
-    </div>
+    <h1 class="mb-0">{{ $editing ? 'Edit User' : 'Add User' }}</h1>
 
     <form method="post" action="{{ $editing ? url('/users/' . $user->id) : url('/users') }}" novalidate>
         @csrf
