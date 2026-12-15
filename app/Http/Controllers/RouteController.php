@@ -99,4 +99,19 @@ class RouteController extends Controller {
 
         return redirect()->route('user.blog')->with('success', 'Blog published');
     }
+
+    public function destroy($id){
+    $user = User::findOrFail($id);
+    $user->delete();
+
+    return redirect()->route('user.list')->with('success', "{$user->name} moved to Trash.");
+    }
+
+    public function destroyBlog($id){
+    $blog = Blog::findOrFail($id);
+    $blog->delete();
+
+    return redirect()->route('user.blog')->with('success', "'{$blog->title}' moved to Trash.");
+    }
+
 }

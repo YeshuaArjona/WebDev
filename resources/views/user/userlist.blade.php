@@ -46,12 +46,17 @@
                             {{ $user->blogs_count }} {{ Str::plural('post', $user->blogs_count) }}
                         </span>
                     </td>
-                    <!-- VON ANDITO YUNG DELETE BUTTTON -->
-                     <!-- VON ANDITO YUNG DELETE BUTTTON -->
-                      <!-- VON ANDITO YUNG DELETE BUTTTON -->
-                       <!-- pabura pag ok na-->
                     <td><a href="{{ url('/users/' . $user->id . '/edit') }}" class="btn btn-outline-primary">Edit</a> 
-                    <button type="button" class="btn btn-outline-danger">Delete</button></td> 
+                        <button type="button"
+                            class="btn btn-outline-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteConfirmModal"
+                            data-action="{{ route('user.destroy', $user->id) }}"
+                            data-title="Delete user?"
+                            data-message="{{ $user->name }} will be moved to Trash. It can still be restored."
+                            data-confirm-text="Delete">Delete
+                        </button>
+                    </td>
                 </tr>
             @empty
                  <tr>
