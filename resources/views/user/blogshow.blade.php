@@ -85,7 +85,7 @@
                 <div class="mb-3">
                     <textarea name="body" rows="3" maxlength="1000"
                               class="form-control @error('body') is-invalid @enderror"
-                              placeholder="Isulat ang comment">{{ old('body') }}</textarea>
+                              placeholder="Write a Comment">{{ old('body') }}</textarea>
                     @error('body')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror

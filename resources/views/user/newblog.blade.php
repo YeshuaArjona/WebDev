@@ -27,7 +27,7 @@
         <div class="col-md-6 mb-3">
             <label for="user_id" class="form-label">Author</label>
             <select class="form-select @error('user_id') is-invalid @enderror" id="user_id" name="user_id">
-                <option value="">Pumili ng author...</option>
+                <option value="">Select Author...</option>
                 @foreach ($users as $user)
                     <option value="{{ $user->id }}"
                         @selected(old('user_id', $blog->user_id ?? '') == $user->id)>
