@@ -65,22 +65,23 @@ class RouteController extends Controller {
     }
 
     public function userlist(Request $request){
-        $users = User::with(['blogs', 'status'])
-            ->withCount('blogs')
-            ->when($request->search, function ($query, $search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%");
-                });
-            })
-            ->when($request->status, function ($query, $status) {
-                $query->where('status_id', $status);
-            })
-            ->get();
+    $users = User::with(['blogs', 'status'])
+        ->withCount('blogs')
+        ->when($request->search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
+            });
+        })
+        ->when($request->status, function ($query, $status) {
+            $query->where('status_id', $status);
+        })
+        ->paginate(10)
+        ->withQueryString();
 
-        $statuses = Status::all();
-        return view('user.userlist', compact('users', 'statuses'));
-    }
+    $statuses = Status::all();
+    return view('user.userlist', compact('users', 'statuses'));
+}
 
     public function destroy($id){
         $user = User::findOrFail($id);

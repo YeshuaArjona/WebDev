@@ -89,6 +89,16 @@
             </div>
         @endforelse
     </div>
+
+    <style>
+        .pagination {
+                --bs-pagination-color: #212529;
+                --bs-pagination-active-bg: #212529;
+                --bs-pagination-active-border-color: #212529;
+                --bs-pagination-active-color: #fff;
+            }
+        </style>
+        
     <div class="mt-4">
         {{ $blogs->links() }}
     </div>

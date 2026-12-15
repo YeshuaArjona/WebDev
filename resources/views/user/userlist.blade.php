@@ -50,7 +50,7 @@
                         <button type="button"
                             class="btn btn-outline-danger"
                             data-bs-toggle="modal"
-                            data-bs-target="#deleteConfirmModal"
+                            data-bs-target="#deleteConfirmModal" 
                             data-action="{{ route('user.destroy', $user->id) }}"
                             data-title="Delete user?"
                             data-message="{{ $user->name }} will be moved to Trash. It can still be restored."
@@ -64,7 +64,19 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+        </table>
 
-</div>                                                     
+        <style>
+        .pagination {
+                --bs-pagination-color: #212529;
+                --bs-pagination-active-bg: #212529;
+                --bs-pagination-active-border-color: #212529;
+                --bs-pagination-active-color: #fff;
+            }
+        </style>
+
+    <div class="d-flex justify-content-center"">
+        {{ $users->links() }}
+    </div>
+</div>
 @endsection
